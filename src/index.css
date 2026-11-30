@@ -1,0 +1,55 @@
+:root {
+  --navy: #102b42;
+  --paper: #f7f5ed;
+  --ink: #1d2b35;
+  --muted: #777a77;
+  --line: #e2dfd4;
+  --gold: #caa55b;
+  --gold-light: #dfc98e;
+  --gold-dark: #92733b;
+  --sans: 'Avenir Next', Avenir, 'Trebuchet MS', sans-serif;
+
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  letter-spacing: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--paper);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  color: var(--navy);
+  background: #e9d8a9;
+}
+
+#root {
+  min-height: 100vh;
+}
