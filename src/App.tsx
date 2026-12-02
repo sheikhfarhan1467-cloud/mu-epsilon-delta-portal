@@ -137,7 +137,7 @@ function App() {
           <span className="crest" aria-hidden="true">M<span>ED</span></span>
           <span className="brand-name">MU EPSILON DELTA<br /><small>PRE-HEALTH FRATERNITY</small></span>
         </div>
-        <div className="chapter-label"><span>CHAPTER</span><strong>Northwestern</strong><small>FALL 2026</small></div>
+        <div className="chapter-label"><span>CHAPTER</span><strong>Binghamton University</strong><small>FALL 2026</small></div>
         <nav className="primary-nav" aria-label="Member portal">
           <span className="nav-caption">YOUR SPACE</span>
           {navigation.map((item) => (
@@ -153,7 +153,7 @@ function App() {
       </aside>
 
       <main className="portal-main">
-        <header className="portal-header"><div><p className="eyebrow">NORTHWESTERN CHAPTER <span>·</span> MEMBER WORKSPACE</p><p className="header-date">Monday, October 19, 2026</p></div><div className="header-right"><span className="term-pill"><i /> FALL TERM</span><span className="header-avatar">{email ? email.slice(0, 1).toUpperCase() : 'M'}</span></div></header>
+        <header className="portal-header"><div><p className="eyebrow">BINGHAMTON UNIVERSITY CHAPTER <span>·</span> MEMBER WORKSPACE</p><p className="header-date">Monday, October 19, 2026</p></div><div className="header-right"><span className="term-pill"><i /> FALL TERM</span><span className="header-avatar">{email ? email.slice(0, 1).toUpperCase() : 'M'}</span></div></header>
         <div className="page-content">
           {activeSection === 'Overview' && <Overview email={email} rsvpedEvents={rsvpedEvents} onToggleRsvp={toggleRsvp} onNavigate={setActiveSection} />}
           {activeSection === 'Calendar' && <Calendar rsvpedEvents={rsvpedEvents} onToggleRsvp={toggleRsvp} scheduledClasses={scheduledClasses} />}
@@ -197,7 +197,7 @@ function Resources({ savedResources, onToggleSaved }: { savedResources: string[]
 }
 
 function Chapter() {
-  return <section className="directory-view"><div className="view-heading"><div><p className="eyebrow">NORTHWESTERN · CHAPTER OFFICERS</p><h1>Leadership</h1><p>Meet the chapter officers and read a note from your president.</p></div><span className="term-pill"><i /> FALL 2026</span></div><div className="chapter-grid"><article className="chapter-note"><p className="eyebrow eyebrow-gold">A NOTE FROM THE PRESIDENT</p><blockquote>“The best thing we build here is the kind of community we hope to bring into healthcare.”</blockquote><p className="note-credit">JORDAN LEE <span>·</span> CHAPTER PRESIDENT</p></article><article className="leadership-list"><p className="eyebrow">CHAPTER LEADERSHIP</p><div className="leader-row"><span className="leader-initials">JL</span><span><strong>Jordan Lee</strong><small>President · Class of 2027</small></span></div><div className="leader-row"><span className="leader-initials">AM</span><span><strong>Amara Mitchell</strong><small>Vice President · Class of 2027</small></span></div><div className="leader-row"><span className="leader-initials">SK</span><span><strong>Sam Kim</strong><small>Service Chair · Class of 2028</small></span></div></article></div></section>
+  return <section className="directory-view"><div className="view-heading"><div><p className="eyebrow">BINGHAMTON UNIVERSITY · CHAPTER OFFICERS</p><h1>Leadership</h1><p>Meet the chapter officers and read a note from your president.</p></div><span className="term-pill"><i /> FALL 2026</span></div><div className="chapter-grid"><article className="chapter-note"><p className="eyebrow eyebrow-gold">A NOTE FROM THE PRESIDENT</p><blockquote>“The best thing we build here is the kind of community we hope to bring into healthcare.”</blockquote><p className="note-credit">JORDAN LEE <span>·</span> CHAPTER PRESIDENT</p></article><article className="leadership-list"><p className="eyebrow">CHAPTER LEADERSHIP</p><div className="leader-row"><span className="leader-initials">JL</span><span><strong>Jordan Lee</strong><small>President · Class of 2027</small></span></div><div className="leader-row"><span className="leader-initials">AM</span><span><strong>Amara Mitchell</strong><small>Vice President · Class of 2027</small></span></div><div className="leader-row"><span className="leader-initials">SK</span><span><strong>Sam Kim</strong><small>Service Chair · Class of 2028</small></span></div></article></div></section>
 }
 
 export default App
