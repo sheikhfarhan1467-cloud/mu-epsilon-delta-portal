@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "MED Brightspace Import",
+  "version": "0.1.0",
+  "description": "Preview grades and assignments from a signed-in Binghamton Brightspace course in your local member portal.",
+  "permissions": ["activeTab", "scripting", "storage", "offscreen"],
+  "optional_host_permissions": ["https://brightspace.binghamton.edu/*"],
+  "background": { "service_worker": "bridge-worker.js", "type": "module" },
+  "action": {
+    "default_title": "Import from Brightspace",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://localhost/*", "http://127.0.0.1/*"],
+      "js": ["portal-bridge.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

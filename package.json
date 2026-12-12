@@ -11,15 +11,19 @@
     "check:server": "tsc --ignoreConfig --noEmit --target ES2023 --module NodeNext --moduleResolution NodeNext --types node --skipLibCheck server/index.ts",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "test": "node --import tsx --test tests/*.test.ts",
     "preview": "vite preview"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.5",
+    "htmlparser2": "^12.0.0",
+    "ical.js": "^2.2.1",
     "multer": "^2.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "saxes": "^6.0.0",
     "tsx": "^4.23.15"
   },
   "devDependencies": {

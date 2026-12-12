@@ -31,7 +31,8 @@ export type Task = {
   title: string
   category: string
   dueDate: string
-  possible: number
+  possible: number | null
+  completed?: boolean
 }
 
 export type ScheduledClass = {
@@ -128,41 +129,39 @@ export const syllabusSnapshot = [
   { label: 'Exam count', value: '3 midterms + 1 cumulative final' },
 ]
 
+export function categoryResult(course: Course, category: GradeCategory, hypothetical?: { category: string; score: number; possible: number }) {
+  const items = course.gradedItems.filter(item => item.category === category.name)
+    .map(item => ({ score: item.score, possible: item.possible }))
+  if (hypothetical?.category === category.name) items.push({ score: hypothetical.score, possible: hypothetical.possible })
+  const valid = items.filter(item => Number.isFinite(item.score) && Number.isFinite(item.possible) && item.possible > 0)
+    .sort((left, right) => left.score / left.possible - right.score / right.possible)
+  const dropped = Math.min(Math.max(0, Math.floor(category.dropLowest)), Math.max(valid.length - 1, 0))
+  const usable = valid.slice(dropped)
+  const possible = usable.reduce((total, item) => total + item.possible, 0)
+  const earned = usable.reduce((total, item) => total + item.score, 0)
+  return { percent: possible === 0 ? null : earned / possible * 100, dropped, counted: usable.length }
+}
+
 export function calculateGrade(course: Course, hypothetical?: { category: string; score: number; possible: number }): number | null {
   let weightedTotal = 0
   let countedWeight = 0
-
   for (const category of course.categories) {
-    const items = course.gradedItems
-      .filter((item) => item.category === category.name)
-      .map((item) => ({ score: item.score, possible: item.possible }))
-
-    if (hypothetical?.category === category.name) {
-      items.push({ score: hypothetical.score, possible: hypothetical.possible })
-    }
-
-    const usable = items
-      .filter((item) => item.possible > 0)
-      .sort((left, right) => left.score / left.possible - right.score / right.possible)
-      .slice(Math.min(category.dropLowest, Math.max(items.length - 1, 0)))
-
-    const possiblePoints = usable.reduce((total, item) => total + item.possible, 0)
-    if (possiblePoints === 0) continue
-
-    const earnedPoints = usable.reduce((total, item) => total + item.score, 0)
-    weightedTotal += (earnedPoints / possiblePoints) * category.weight
+    const result = categoryResult(course, category, hypothetical)
+    if (result.percent === null) continue
+    weightedTotal += result.percent / 100 * category.weight
     countedWeight += category.weight
   }
-
   return countedWeight === 0 ? null : weightedTotal / countedWeight * 100
 }
 
 export function neededScore(course: Course, category: string, possible: number, targetPercent: number): number | null {
-  if (possible <= 0 || targetPercent < 0 || targetPercent > 100) return null
+  if (!Number.isFinite(possible) || !Number.isFinite(targetPercent) || possible <= 0 || targetPercent < 0 || targetPercent > 100 || !course.categories.some(item => item.name === category)) return null
 
   const gradeAt = (score: number) => calculateGrade(course, { category, score, possible })
   const maximumGrade = gradeAt(possible)
   if (maximumGrade === null || maximumGrade < targetPercent) return null
+
+  if ((gradeAt(0) ?? -Infinity) >= targetPercent) return 0
 
   let low = 0
   let high = possible

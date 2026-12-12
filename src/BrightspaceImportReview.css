@@ -1,0 +1,88 @@
+.workspace-dialog.brightspace-import-review {
+  width: min(760px, calc(100vw - 32px));
+}
+
+.brightspace-import-course,
+.brightspace-import-switch,
+.brightspace-import-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brightspace-import-course label {
+  flex: 1 1 230px;
+}
+
+.brightspace-import-course label,
+.brightspace-import-fields label {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  font-size: .9rem;
+  min-width: 0;
+}
+
+.brightspace-import-switch,
+.brightspace-import-items {
+  margin-top: 16px;
+}
+
+.brightspace-import-switch [aria-pressed="true"] {
+  color: white;
+  background: var(--navy);
+}
+
+.brightspace-import-row {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  min-width: 0;
+  padding: 12px 16px 16px;
+  margin: 0 0 14px;
+}
+
+.brightspace-import-row legend {
+  max-width: 100%;
+  padding-inline: 5px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.brightspace-import-row p {
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.brightspace-import-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 9px;
+  margin-top: 10px;
+}
+
+.brightspace-import-fields .brightspace-import-title {
+  grid-column: 1 / -1;
+}
+
+.brightspace-import-fields input,
+.brightspace-import-fields select,
+.brightspace-import-course select {
+  width: 100%;
+}
+
+.brightspace-import-error {
+  color: #9b3725;
+}
+
+.brightspace-import-actions {
+  position: sticky;
+  bottom: -18px;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+
+.brightspace-import-actions p {
+  margin: 0 0 7px;
+}

@@ -1,0 +1,114 @@
+.brightspace-stack {
+  display: grid;
+  gap: 16px;
+}
+.brightspace-panel > h2 {
+  margin-bottom: 12px;
+}
+.brightspace-panel :is(p, h2, h3, blockquote) {
+  overflow-wrap: anywhere;
+}
+.brightspace-entry {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 18px;
+}
+.brightspace-entry-meta {
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.brightspace-entry details {
+  margin-bottom: 10px;
+}
+.brightspace-entry summary {
+  cursor: pointer;
+  width: fit-content;
+}
+.brightspace-body {
+  white-space: pre-wrap;
+  margin-top: 10px;
+}
+.brightspace-suggestion {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-top: 16px;
+}
+.brightspace-suggestion blockquote {
+  border-inline-start: 3px solid var(--gold);
+  margin: 10px 0 16px;
+  padding-inline-start: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.brightspace-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+  margin-bottom: 12px;
+}
+.brightspace-fields label {
+  display: grid;
+  gap: 5px;
+  color: var(--navy);
+  font-size: 14px;
+  min-width: 0;
+}
+.brightspace-fields :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+}
+.brightspace-fields textarea {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  padding: 9px 12px;
+  font: inherit;
+  resize: vertical;
+}
+.brightspace-fields textarea:focus-visible {
+  outline: 3px solid var(--gold-dark);
+  outline-offset: 3px;
+}
+.brightspace-wide {
+  grid-column: 1 / -1;
+}
+.brightspace-fields > .button {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+.brightspace-calendar-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+.brightspace-calendar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+}
+.brightspace-calendar-row .muted {
+  margin: 2px 0 0;
+}
+.brightspace-calendar-other summary {
+  color: var(--navy);
+  cursor: pointer;
+  width: fit-content;
+}
+@media (max-width: 620px) {
+  .brightspace-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

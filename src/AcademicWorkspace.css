@@ -370,6 +370,12 @@
   font-size: 8px;
 }
 
+.course-management {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
 .academic-course-layout {
   display: grid;
   grid-template-columns: 205px minmax(0, 1fr);

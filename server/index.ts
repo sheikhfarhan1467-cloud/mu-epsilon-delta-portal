@@ -4,6 +4,7 @@ import { rateLimit } from 'express-rate-limit'
 import multer from 'multer'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { brightspaceRouter } from './brightspaceRouter.js'
 
 const app = express()
 const port = Number(process.env.PORT ?? process.env.API_PORT ?? 8787)
@@ -223,6 +224,8 @@ app.post('/api/schedule/analyze', scheduleAnalysisLimit, (request, response) => 
     }
   })
 })
+
+app.use('/api/brightspace', brightspaceRouter)
 
 app.use('/api', (_request, response) => {
   response.status(404).json({ error: 'API route not found.' })

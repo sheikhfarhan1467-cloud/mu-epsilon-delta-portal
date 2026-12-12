@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Import from Brightspace</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <h1>Import from Brightspace</h1>
+      <p>Enable automatic scanning to collect grades and assignments when you open the Brightspace homepage. Review the results in your local portal.</p>
+      <button type="button" id="collect">Import to Portal</button>
+      <button type="button" id="queued">Review scanned course</button>
+      <button type="button" id="auto">Enable automatic scan</button>
+      <p id="scan-status" role="status" aria-live="polite"></p>
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

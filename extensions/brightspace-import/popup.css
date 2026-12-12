@@ -1,0 +1,23 @@
+:root {
+  color-scheme: light;
+  color: #102c40;
+  background: #fcfaf5;
+  font: 14px/1.5 system-ui, sans-serif;
+}
+body { margin: 0; min-width: 320px; max-width: 380px; }
+main { padding: 20px; }
+h1 { font: normal 24px Georgia, serif; margin: 0; }
+p { margin: 12px 0; }
+#status:empty { display: none; }
+ul { padding-left: 20px; }
+button {
+  font: inherit;
+  width: 100%;
+  background: #102c40;
+  border: 1px solid #102c40;
+  border-radius: 6px;
+  padding: 9px 12px;
+  color: #fff;
+}
+button:disabled { opacity: .6; }
+button:focus-visible { outline: 3px solid #806331; outline-offset: 3px; }
